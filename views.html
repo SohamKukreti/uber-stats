@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uber Stats — Dashboard</title>
+  <link rel="stylesheet" href="views.css">
+</head>
+<body>
+
+  <!-- Loading screen -->
+  <div id="loading-screen">
+    <div class="loading-logo">Uber</div>
+    <div class="loading-bar"></div>
+  </div>
+
+  <!-- No data screen -->
+  <div id="no-data-screen">
+    <svg class="no-data-icon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+    </svg>
+    <h2 class="no-data-title">No ride data found</h2>
+    <p class="no-data-text">Open the Uber Stats extension on riders.uber.com and scan your rides first. Then come back here to see your dashboard.</p>
+  </div>
+
+  <!-- Top navigation -->
+  <nav class="topnav" id="topnav">
+    <div class="nav-brand">
+      <span class="nav-logo">Uber</span>
+      <div class="nav-divider"></div>
+      <span class="nav-title">Spending Dashboard</span>
+    </div>
+    <div class="nav-meta">
+      <div class="nav-stat">
+        <div class="nav-stat-label">Rides</div>
+        <div class="nav-stat-value" id="nav-rides">&mdash;</div>
+      </div>
+      <div class="nav-stat">
+        <div class="nav-stat-label">Total</div>
+        <div class="nav-stat-value" id="nav-total">&mdash;</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard content -->
+  <main class="dashboard" id="dashboard">
+
+    <!-- Hero -->
+    <section class="hero reveal">
+      <div class="hero-eyebrow">Lifetime Spending</div>
+      <h1 class="hero-amount" id="hero-amount">&mdash;</h1>
+      <div class="hero-meta">
+        <div class="hero-pill"><div class="dot"></div> <strong id="hero-rides">0</strong>&nbsp;rides</div>
+        <div class="hero-pill"><div class="dot dot-blue"></div> <span id="hero-range">&mdash;</span></div>
+      </div>
+    </section>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card reveal stagger-1">
+        <div class="stat-icon blue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#276EF1"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <div class="stat-label">Avg per ride</div>
+        <div class="stat-value" id="stat-avg">&mdash;</div>
+      </div>
+      <div class="stat-card reveal stagger-2">
+        <div class="stat-icon red">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#E1194E"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+        </div>
+        <div class="stat-label">Most expensive</div>
+        <div class="stat-value" id="stat-max">&mdash;</div>
+        <div class="stat-sub" id="stat-max-date"></div>
+      </div>
+      <div class="stat-card reveal stagger-3">
+        <div class="stat-icon green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#06C167"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+        </div>
+        <div class="stat-label">Total distance</div>
+        <div class="stat-value" id="stat-distance">&mdash;</div>
+      </div>
+      <div class="stat-card reveal stagger-4">
+        <div class="stat-icon purple">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#8B5CF6"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+        </div>
+        <div class="stat-label">Total time</div>
+        <div class="stat-value" id="stat-time">&mdash;</div>
+      </div>
+      <div class="stat-card reveal stagger-5">
+        <div class="stat-icon amber">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B"><path d="M7 11h2v2H7zm14-5v14c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2l.01-14c0-1.1.88-2 1.99-2h1V2h2v2h8V2h2v2h1c1.1 0 2 .9 2 2zM5 8h14V6H5v2zm14 12V10H5v10h14zm-4-7h2v-2h-2v2zm-4 0h2v-2h-2v2z"/></svg>
+        </div>
+        <div class="stat-label">First ride</div>
+        <div class="stat-value" id="stat-first">&mdash;</div>
+      </div>
+      <div class="stat-card reveal stagger-6">
+        <div class="stat-icon blue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#276EF1"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+        </div>
+        <div class="stat-label">Latest ride</div>
+        <div class="stat-value" id="stat-latest">&mdash;</div>
+      </div>
+    </div>
+
+    <!-- Spending over time -->
+    <div class="grid-full">
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Spending Over Time</span>
+          <span class="card-badge" id="spending-trend-badge">&mdash;</span>
+        </div>
+        <div id="spending-chart"></div>
+      </div>
+    </div>
+
+    <!-- Ride type + Time of day -->
+    <div class="grid-2">
+      <div class="card reveal stagger-1">
+        <div class="card-header">
+          <span class="card-title">Ride Type Breakdown</span>
+        </div>
+        <div id="ride-type-chart" class="donut-container"></div>
+      </div>
+      <div class="card reveal stagger-2">
+        <div class="card-header">
+          <span class="card-title">Time of Day</span>
+        </div>
+        <div id="time-chart" class="time-bars"></div>
+      </div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="grid-full">
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Ride Frequency</span>
+          <span class="card-badge green" id="heatmap-badge">&mdash;</span>
+        </div>
+        <div class="heatmap-wrapper" id="heatmap-container"></div>
+        <div class="heatmap-legend">
+          <span class="heatmap-legend-label">Less</span>
+          <div class="heatmap-legend-cell heatmap-legend-cell-empty"></div>
+          <div class="heatmap-legend-cell heat-1"></div>
+          <div class="heatmap-legend-cell heat-2"></div>
+          <div class="heatmap-legend-cell heat-3"></div>
+          <div class="heatmap-legend-cell heat-4"></div>
+          <div class="heatmap-legend-cell heat-5"></div>
+          <span class="heatmap-legend-label">More</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top destinations + Yearly -->
+    <div class="grid-3">
+      <div class="card reveal stagger-1">
+        <div class="card-header">
+          <span class="card-title">Top Destinations</span>
+        </div>
+        <div id="destinations-chart"></div>
+      </div>
+      <div class="card reveal stagger-2">
+        <div class="card-header">
+          <span class="card-title">Yearly Comparison</span>
+        </div>
+        <div id="yearly-chart"></div>
+      </div>
+    </div>
+
+    <!-- Ride frequency + Avg fare trend -->
+    <div class="grid-2">
+      <div class="card reveal stagger-1">
+        <div class="card-header">
+          <span class="card-title">Rides Per Month</span>
+        </div>
+        <div id="frequency-chart"></div>
+      </div>
+      <div class="card reveal stagger-2">
+        <div class="card-header">
+          <span class="card-title">Average Fare Trend</span>
+        </div>
+        <div id="avg-fare-chart"></div>
+      </div>
+    </div>
+
+    <!-- Distance vs Cost -->
+    <div class="grid-full">
+      <div class="card reveal">
+        <div class="card-header">
+          <span class="card-title">Distance vs Cost</span>
+          <span class="card-badge">correlation</span>
+        </div>
+        <div id="scatter-chart"></div>
+      </div>
+    </div>
+
+    <!-- Top 10 rides -->
+    <h2 class="section-heading reveal">Most Expensive Rides</h2>
+    <div class="card card-compact reveal">
+      <div class="ride-list" id="top-rides-list"></div>
+    </div>
+
+    <div class="spacer-bottom"></div>
+  </main>
+
+  <!-- Tooltip element -->
+  <div class="tooltip" id="tooltip">
+    <div class="tooltip-label" id="tooltip-label"></div>
+    <div id="tooltip-value"></div>
+  </div>
+
+  <script src="views.js"></script>
+</body>
+</html>
